@@ -37,7 +37,7 @@ http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrs
 * Response : 측정소 이름
 
 ```http
-GET air.dust08.com/location?latitude=36.5&longitude=138
+GET air.dust08.com/stations?latitude=36.5&longitude=138
 ```
 
 | 필요 정보   |           |      |      |        |             |
@@ -278,7 +278,7 @@ GET air.dust08.com/forecase/grade
 * Response : 측정소의 등급정보(pm10Grade), 측정시간, 대기오염 수치
 
 ```http
-GET air.dust08.com/dust-status?location={측정소}
+GET air.dust08.com/stations/dust-status?stationName={측정소}
 ```
 
 | 필요 정보 |                               |      |      |                   |                                     |
