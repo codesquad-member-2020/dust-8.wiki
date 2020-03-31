@@ -325,3 +325,7 @@ http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrs
 
 ---
 # Mockup API 
+https://documenter.getpostman.com/view/10776717/SzYXYKpp?version=latest
+
+# Mockup Server
+https://a339a000-63a2-46f5-83eb-bdb0e92712a0.mock.pstmn.io 
