@@ -106,7 +106,7 @@ GET air.dust08.com/forecase/images
 
 ##### OPEN API
 
-* 2.2 대기오염정보 조회 서비스 (1) 대기질 예보통보 조회 오퍼
+* 2.2 대기오염정보 조회 서비스 (4) 대기질 예보통보 조회 오퍼
 
 * 오퍼레이션 설명
 
@@ -174,7 +174,7 @@ GET air.dust08.com/forecase/informoverall
 
 ##### OPEN API
 
-* 2.2 대기오염정보 조회 서비스 (1) 대기질 예보통보 조회 오퍼
+* 2.2 대기오염정보 조회 서비스 (4) 대기질 예보통보 조회 오퍼
 
 * 오퍼레이션 설명
 
@@ -235,7 +235,7 @@ GET air.dust08.com/forecase/grade
 
 ##### OPEN API
 
-* 2.2 대기오염정보 조회 서비스 (1) 대기질 예보통보 조회 오퍼
+* 2.2 대기오염정보 조회 서비스 (4) 대기질 예보통보 조회 오퍼
 
 * 오퍼레이션 설명
 
@@ -271,21 +271,24 @@ GET air.dust08.com/forecase/grade
 
 
 
+
 ### ⑤ 현재 시간을 기준으로 가장 최근에 측정된 값 - 등급에 따라서 상태 정보를 표시한다. (특정 측정소의)
 
 * Request param : 
-* Response : 지역별 등급
+* Response : 측정소의 등급정보(pm10Grade), 측정시간, 대기오염 수치
 
 ```http
 GET air.dust08.com/dust-status?location={측정소}
 ```
 
-| 필요 정보   |          |      |      |                                       |          |
-| ----------- | -------- | ---- | ---- | ------------------------------------- | -------- |
-| informGrade | 예보등급 | 100  | 1    | 서울 : 나쁨,제주 : 나쁨,전남 : 나쁨 … | 예보등급 |
+| 필요 정보 |                               |      |      |                   |                                     |
+| --------- | ----------------------------- | ---- | ---- | ----------------- | ----------------------------------- |
+| pm10Value | 미세먼지(PM10)  농도          | 10   | 1    | 73                | 미세먼지(PM10)  농도 (단위 : ㎍/㎥) |
+| pm10Grade | 미세먼지(PM10)    24시간 등급 | 10   | 1    | 2                 | 미세먼지(PM10)    24시간 등급자료   |
+| dataTime  | 측정일                        | 20   | 1    | 2016-04-20  14:00 | 오염도측정 연-월-일  시간: 분       |
 
 ```
-성공 : { "informGrade": "서울 : 보통,제주 : 보통,전남 : 보통,전북 : 보통,광주 : 보통,경남 : 보통,경북 : 보통,울산 : 보통,대구 : 보통,부산 : 보통,충남 : 보통,충북 : 보통,세종 : 보통,대전 : 보통,영동 : 보통,영서 : 보통,경기남부 : 보통,경기북부 : 보통,인천 : 보통" }
+성공 : { "pm10Value": "68", "pm10Grade": "2", "dataTime": "2020-03-31 09:00" }
 실패 : status 400 Bad Request
 			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
 ```
@@ -294,17 +297,31 @@ GET air.dust08.com/dust-status?location={측정소}
 
 ##### OPEN API
 
-* 2.2 대기오염정보 조회 서비스 (1) 대기질 예보통보 조회 오퍼
+* 2.2 대기오염정보 조회 서비스 (4) 측정소별 실시간 측정정보
 
 * 오퍼레이션 설명
 
-  통보코드와 통보시간으로 예보정보와 발생 원인 정보를 조회하는 대기질 (미세먼지/오존) 예보통보 조회
+  측정소명과 측정데이터 기간(일,  한달, 3개월)으로 해당 측정소의 일반항목  측정정보를 제공하는 측정소별 실시간 측정정보 조회
 
 * URL end-point
 
-  http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMinuDustFrcstDspth
+  http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty
 
 
 
 ##### 필요 작업
 
+* stationName 에 전달받은 location
+* dataTerm : daily (하루치)
+* 응답 list 중 요청을 받은 시간을 기준으로 가장 최근 시간에 가까운 "dataTime": "2020-03-31 09:00" 을 기준으로 추출하면 될 듯
+
+```http
+http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty?stationName=종로구&dataTerm=month&pageNo=1&numOfRows=10&ServiceKey=서비스키&ver=1.3
+```
+
+
+
+
+
+---
+# Mockup API 
