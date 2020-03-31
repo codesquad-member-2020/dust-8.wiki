@@ -288,7 +288,7 @@ GET air.dust08.com/dust-status?location={측정소}
 | dataTime  | 측정일                        | 20   | 1    | 2016-04-20  14:00 | 오염도측정 연-월-일  시간: 분       |
 
 ```
-성공 : { "pm10Value": "68", "pm10Grade": "2", "dataTime": "2020-03-31 09:00" }
+성공 : { "pm10Value": "68", "pm10Grade1h": "2", "dataTime": "2020-03-31 09:00" }
 실패 : status 400 Bad Request
 			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
 ```
@@ -316,7 +316,8 @@ GET air.dust08.com/dust-status?location={측정소}
 * 응답 list 중 요청을 받은 시간을 기준으로 가장 최근 시간에 가까운 "dataTime": "2020-03-31 09:00" 을 기준으로 추출하면 될 듯
 
 ```http
-http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty?stationName=종로구&dataTerm=month&pageNo=1&numOfRows=10&ServiceKey=서비스키&ver=1.3
+http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty?stationName=종로구&dataTerm=DAILY&pageNo=1&numOfRows=1&ServiceKey='서비스키'&ver=1.3
+&_returnType=json
 ```
 
 
