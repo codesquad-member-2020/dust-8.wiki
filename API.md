@@ -271,7 +271,7 @@ GET air.dust08.com/forecase/grade
 
 
 
-### ⑤ 현재 시간을 기준으로 가장 최근에 측정된 값 - 등급에 따라서 상태 정보를 표시한다. (특정 측정소의)
+### ⑤ 특정 측정소에서 측정한 최근 24시간 측정 결과 반환
 
 * Request param : 
 * Response : 측정소의 등급정보(pm10Grade), 측정시간, 대기오염 수치
@@ -286,17 +286,34 @@ GET air.dust08.com/stations/dust-status?stationName={측정소}
 | pm10Grade1h | 미세먼지(PM10)    1시간 등급 | 10   | 1    | 2                 | 미세먼지(PM10)    1시간 등급자료   |
 | dataTime  | 측정일                        | 20   | 1    | 2016-04-20  14:00 | 오염도측정 연-월-일  시간: 분       |
 
-```
-성공 : { "pm10Value": "68", "pm10Grade1h": "2", "dataTime": "2020-03-31 09:00" }
+```json
 실패 : status 400 Bad Request
 			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
+성공 : {
+	"dustStatus": [{
+			"dataTime": "2020-03-30 18:00",
+			"pm10Value": "10",
+			"pm10Grade1h": "1"
+		},
+		{
+			"dataTime": "2020-03-30 17:00",
+			"pm10Value": "20",
+			"pm10Grade1h": "1"
+		},
+		{
+			"dataTime": "2020-03-30 16:00",
+			"pm10Value": "30",
+			"pm10Grade1h": "1"
+		}
+        ]
+     }
 ```
 
 
 
 ##### OPEN API
 
-* 2.2 대기오염정보 조회 서비스 (4) 측정소별 실시간 측정정보
+* 2.2 대기오염정보 조회 서비스 (1) 측정소별 실시간 측정정보
 
 * 오퍼레이션 설명
 
@@ -312,7 +329,6 @@ GET air.dust08.com/stations/dust-status?stationName={측정소}
 
 * stationName 에 전달받은 location
 * dataTerm : daily (하루치)
-* 응답 list 중 요청을 받은 시간을 기준으로 가장 최근 시간에 가까운 "dataTime": "2020-03-31 09:00" 을 기준으로 추출하면 될 듯
 
 ```http
 http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty?stationName=종로구&dataTerm=DAILY&pageNo=1&numOfRows=1&ServiceKey='서비스키'&ver=1.3
