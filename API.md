@@ -36,7 +36,7 @@ http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrs
 * Response : 측정소 이름
 
 ```http
-GET air.dust08.com/stations?latitude=36.5&longitude=138
+GET URL/stations?latitude=36.5&longitude=138
 ```
 
 | 필요 정보   |           |      |      |        |             |
@@ -44,16 +44,16 @@ GET air.dust08.com/stations?latitude=36.5&longitude=138
 | stationName | 측정소 명 | 30   | 1    | 창전동 | 측정소 이름 |
 
 ```
-성공 : { "stationName" : "강남구" }
+성공 : { "valid" : true , "result" : "강남대로" }
 실패 : status 400 Bad Request
-			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
+			{ "valid" : false , "errorMessage" : "잘못된 요청입니다." }
 ```
 
 
 
 ##### OPEN API
 
-* 2.1 측정소 조회 서비스 (1) 근처측정소 목록 조회 오퍼
+* 2.1 측정소 조회 서비스 (1) 근처 측정소 목록 조회 오퍼
 
 * 오퍼레이션 설명
 
@@ -70,22 +70,13 @@ GET air.dust08.com/stations?latitude=36.5&longitude=138
 입력받은 위도, 경도 정보를 TM_X, TM_Y 좌표 정보로 변환하여 OPEN API 요청
 
 
-
-##### sample
-
-
-
-
-
-
-
-### ② 대기질 예보 정보를 활용해서 PM10 예보 이미지들을 표시한다.
+### ② 대기질 예보 정보를 활용해서 PM10 예보 이미지 & 등급 & 문구 반환
 
 * Request param : 
-* Response : 최근 24시간 대기 오염 이미지(위성사진 정보)
+* Response : 최근 24시간 대기 오염 이미지(위성사진 정보), 등급, 문구
 
 ```http
-GET air.dust08.com/forecase/images
+GET URL/forecase
 ```
 
 | 필요 정보 |            |           |        |                                               |                                                              |
@@ -93,10 +84,8 @@ GET air.dust08.com/forecase/images
 | imageUrl1 | 첨부파일명 | 600    30 | 1    1 | http://www.airkorea.or.kr/file/viewImage/xxxx | 시간대별 예측모델 결과사진  (6:00, 12:00, 18:00,  24:00 KST)    측정소 이름 |
 
 ```
-성공 : { "imageUrl1": "http://www.airkorea.or.kr/file/viewImage/?atch_id=138717",
-            "imageUrl2": "http://www.airkorea.or.kr/file/viewImage/?atch_id=138718",
-            "imageUrl3": "http://www.airkorea.or.kr/file/viewImage/?atch_id=138719"
-}
+성공 : {"valid":true,"result":{"images":["http://www.airkorea.or.kr/file/viewImage/?atch_id=139021","http://www.airkorea.or.kr/file/viewImage/?atch_id=139022","http://www.airkorea.or.kr/file/viewImage/?atch_id=139023"],"gradeOfCities":"서울 : 보통,제주 : 보통,전남 : 보통,전북 : 보통,광주 : 보통,경남 : 보통,경북 : 보통,울산 : 보통,대구 : 보통,부산 : 보통,충남 : 보통,충북 : 보통,세종 : 보통,대전 : 보통,영동 : 좋음,영서 : 보통,경기남부 : 보통,경기북부 : 보통,인천 : 보통","forecaseContent":"○ [미세먼지] 전 권역이 '보통'으로 예상됨."}}
+
 실패 : status 400 Bad Request
 			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
 ```
@@ -123,8 +112,6 @@ GET air.dust08.com/forecase/images
 * "PM10"에 해당하는 데이터는 "imageUrl1", "imageUrl2", "imageUrl3" 이것만 넘기기로
 * 시간대별 예보 사진은 ... 고민해보도록 (일단은 3개만 넘긴다.)
 
-* imageUrl 만 파싱해서 전달
-
 
 
 ##### sample
@@ -144,140 +131,13 @@ Connection: close
 
 
 
-
-
-
-
-
-
-### ③ API에서 받은 전반적인 예보 문구를 표시한다.
-
-* Request param : 
-* Response : 예보 문구
-
-```http
-GET air.dust08.com/forecase/informoverall
-```
-
-| 필요 정보     |          |      |      |                               |          |
-| ------------- | -------- | ---- | ---- | ----------------------------- | -------- |
-| informOverall | 예보개황 | 500  | 1    | ○[미세먼지] 수도권·강원영서 … | 예보개황 |
-
-```
-성공 : { "informOverall" : "○ [미세먼지] 전 권역이 '좋음'∼'보통'으로 예상됨." }
-실패 : status 400 Bad Request
-			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
-```
-
-
-
-##### OPEN API
-
-* 2.2 대기오염정보 조회 서비스 (4) 대기질 예보통보 조회 오퍼
-
-* 오퍼레이션 설명
-
-  통보코드와 통보시간으로 예보정보와 발생 원인 정보를 조회하는 대기질 (미세먼지/오존) 예보통보 조회
-
-* URL end-point
-
-  http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMinuDustFrcstDspth
-
-
-
-##### 필요 작업
-
-* "informCode": "PM10" 에 해당하는 `informOverall` 값만 파싱하여 전달
-
-* 요청 시간에 따라 근접한 발표 dataTime 을 골라서 보내야 할까? `informDate` 
-
-* "dataTime": "2020-03-31 11시 발표",
-
-  ​      "f_data_time": "2020033111",
-
-  ​      "f_data_time1": "20200331",
-
-  ​      "f_data_time2": "20200401",
-
-  ​      "f_data_time3": "20200402",
-
-  ​      "f_inform_data": "20200401"
-
-
-
-##### sample
-
-
-
-
-
-### ④ API에서 받은 지역별 등급을 표시한다. (시도별 )
-
-* Request param : 
-* Response : 지역별 등급
-
-```http
-GET air.dust08.com/forecase/grade
-```
-
-| 필요 정보   |          |      |      |                                       |          |
-| ----------- | -------- | ---- | ---- | ------------------------------------- | -------- |
-| informGrade | 예보등급 | 100  | 1    | 서울 : 나쁨,제주 : 나쁨,전남 : 나쁨 … | 예보등급 |
-
-```
-성공 : { "informGrade": "서울 : 보통,제주 : 보통,전남 : 보통,전북 : 보통,광주 : 보통,경남 : 보통,경북 : 보통,울산 : 보통,대구 : 보통,부산 : 보통,충남 : 보통,충북 : 보통,세종 : 보통,대전 : 보통,영동 : 보통,영서 : 보통,경기남부 : 보통,경기북부 : 보통,인천 : 보통" }
-실패 : status 400 Bad Request
-			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
-```
-
-
-
-##### OPEN API
-
-* 2.2 대기오염정보 조회 서비스 (4) 대기질 예보통보 조회 오퍼
-
-* 오퍼레이션 설명
-
-  통보코드와 통보시간으로 예보정보와 발생 원인 정보를 조회하는 대기질 (미세먼지/오존) 예보통보 조회
-
-* URL end-point
-
-  http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMinuDustFrcstDspth
-
-
-
-##### 필요 작업
-
-* "informCode": "PM10" 에 해당하는 `informGrade` 값만 파싱하여 전달
-
-* 요청 시간에 따라 근접한 발표 dataTime 을 골라서 보내야 할까?
-
-* "dataTime": "2020-03-31 11시 발표",
-
-  ​      "f_data_time": "2020033111",
-
-  ​      "f_data_time1": "20200331",
-
-  ​      "f_data_time2": "20200401",
-
-  ​      "f_data_time3": "20200402",
-
-  ​      "f_inform_data": "20200401"
-
-
-
-##### sample
-
-
-
-
-### ⑤ 특정 측정소에서 측정한 최근 24시간 측정 결과 반환
+### ③ 특정 측정소에서 측정한 최근 24시간 측정 결과 반환
 
 * Request param : 
 * Response : 측정소의 등급정보(pm10Grade), 측정시간, 대기오염 수치
 
 ```http
-GET air.dust08.com/stations/dust-status?stationName={측정소}
+GET URL/stations/dust-status?stationName={측정소}
 ```
 
 | 필요 정보 |                               |      |      |                   |                                     |
@@ -289,24 +149,7 @@ GET air.dust08.com/stations/dust-status?stationName={측정소}
 ```json
 실패 : status 400 Bad Request
 			{ "valid" : "false" , "errorMessage" : "잘못된 요청입니다." }
-성공 : {
-	"dustStatus": [{
-			"dataTime": "2020-03-30 18:00",
-			"pm10Value": "10",
-			"pm10Grade1h": "1"
-		},
-		{
-			"dataTime": "2020-03-30 17:00",
-			"pm10Value": "20",
-			"pm10Grade1h": "1"
-		},
-		{
-			"dataTime": "2020-03-30 16:00",
-			"pm10Value": "30",
-			"pm10Grade1h": "1"
-		}
-        ]
-     }
+성공 : {"valid":true,"result":[{"dataTime":"2020-04-02 20:00","pm10Value":43,"pm10Grade1h":2},{"dataTime":"2020-04-02 19:00","pm10Value":41,"pm10Grade1h":2},{"dataTime":"2020-04-02 18:00","pm10Value":44,"pm10Grade1h":2},{"dataTime":"2020-04-02 17:00","pm10Value":44,"pm10Grade1h":2},{"dataTime":"2020-04-02 16:00","pm10Value":42,"pm10Grade1h":2},{"dataTime":"2020-04-02 15:00","pm10Value":55,"pm10Grade1h":2},{"dataTime":"2020-04-02 14:00","pm10Value":64,"pm10Grade1h":2},{"dataTime":"2020-04-02 13:00","pm10Value":56,"pm10Grade1h":2},{"dataTime":"2020-04-02 12:00","pm10Value":47,"pm10Grade1h":2},{"dataTime":"2020-04-02 11:00","pm10Value":46,"pm10Grade1h":2},{"dataTime":"2020-04-02 10:00","pm10Value":48,"pm10Grade1h":2},{"dataTime":"2020-04-02 09:00","pm10Value":32,"pm10Grade1h":2},{"dataTime":"2020-04-02 08:00","pm10Value":31,"pm10Grade1h":2},{"dataTime":"2020-04-02 07:00","pm10Value":30,"pm10Grade1h":1},{"dataTime":"2020-04-02 06:00","pm10Value":30,"pm10Grade1h":1},{"dataTime":"2020-04-02 05:00","pm10Value":26,"pm10Grade1h":1},{"dataTime":"2020-04-02 04:00","pm10Value":22,"pm10Grade1h":1},{"dataTime":"2020-04-02 03:00","pm10Value":23,"pm10Grade1h":1},{"dataTime":"2020-04-02 02:00","pm10Value":23,"pm10Grade1h":1},{"dataTime":"2020-04-02 01:00","pm10Value":0,"pm10Grade1h":0},{"dataTime":"2020-04-01 24:00","pm10Value":20,"pm10Grade1h":1},{"dataTime":"2020-04-01 23:00","pm10Value":19,"pm10Grade1h":1},{"dataTime":"2020-04-01 22:00","pm10Value":24,"pm10Grade1h":1},{"dataTime":"2020-04-01 21:00","pm10Value":43,"pm10Grade1h":2}]}
 ```
 
 
