@@ -23,9 +23,9 @@ http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrs
 
 | 필요정보                                                     | request param | response                                              |
 | ------------------------------------------------------------ | ------------- | ----------------------------------------------------- |
-| ① 입력한 위도 경도에서 가장 가까운 측정소 반환<br />GET air.dust08.com/stations?latitude=36.5&longitude=138 | 위도, 경도    | 측정소 이름                                           |
-| ② 대기질 예보 정보를 활용해서 PM10 예보 이미지들, 문구, 등급을 표시한다.<br />GET air.dust08.com/forecase |               | 최근 24시간 대기 오염 이미지(위성사진 정보), 문구, 등급           |
-| ③ 현재 시간을 기준으로 가장 최근에 측정된 값 - 등급에 따라서 상태 정보를 표시한다. (특정 측정소의)<br />GET air.dust08.com/stations/dust-status?stationName={측정소} | 측정소        | 측정소의 등급정보(pm10Grade), 측정시간, 대기오염 수치 |
+| ① 입력한 위도 경도에서 가장 가까운 측정소 반환<br />GET URL/stations?latitude=36.5&longitude=138 | 위도, 경도    | 측정소 이름                                           |
+| ② 대기질 예보 정보를 활용해서 PM10 예보 이미지들, 문구, 등급을 표시한다.<br />GET URL/forecase |               | 최근 24시간 대기 오염 이미지(위성사진 정보), 문구, 등급           |
+| ③ 현재 시간을 기준으로 가장 최근에 측정된 값 - 등급에 따라서 상태 정보를 표시한다. (특정 측정소의)<br />GET URL/stations/dust-status?stationName={측정소} | 측정소        | 측정소의 등급정보(pm10Grade), 측정시간, 대기오염 수치 |
 
 
 ### ① 입력한 위도 경도에서 가장 가까운 측정소 반환
@@ -177,7 +177,7 @@ http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrs
 ```
 
 
-
+**API 요청시에는 8080으로 보내주셔야 합니다.**
 
 
 ---
