@@ -1,3 +1,14 @@
+# Mockup API 
+https://documenter.getpostman.com/view/10776717/SzYXYKpp?version=latest
+
+# Mockup Server
+https://a339a000-63a2-46f5-83eb-bdb0e92712a0.mock.pstmn.io 
+
+**API 요청시에는 8080으로 보내주셔야 합니다.**
+
+
+---
+
 ### 필요한 자료
 
 공공정보 API 서비스 중에 다음 두 가지 서비스에 가입하고 개발자용 서비스키를 발급 받아야 한다.
@@ -175,14 +186,3 @@ GET URL/stations/dust-status?stationName={측정소}
 http://openapi.airkorea.or.kr/openapi/services/rest/ArpltnInforInqireSvc/getMsrstnAcctoRltmMesureDnsty?stationName=종로구&dataTerm=DAILY&pageNo=1&numOfRows=1&ServiceKey='서비스키'&ver=1.3
 &_returnType=json
 ```
-
-
-**API 요청시에는 8080으로 보내주셔야 합니다.**
-
-
----
-# Mockup API 
-https://documenter.getpostman.com/view/10776717/SzYXYKpp?version=latest
-
-# Mockup Server
-https://a339a000-63a2-46f5-83eb-bdb0e92712a0.mock.pstmn.io 
